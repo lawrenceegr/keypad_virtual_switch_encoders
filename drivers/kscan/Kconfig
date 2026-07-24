@@ -1,0 +1,22 @@
+DT_COMPAT_ZMK_KSCAN_ENCODER := zmk,kscan-encoder
+
+if KSCAN
+
+config ZMK_KSCAN_ENCODER
+    bool "Virtual kscan driver bridging ZMK sensor events to matrix positions"
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KSCAN_ENCODER))
+    help
+      Subscribes to zmk_sensor_event for a configured sensor index and emits
+      synthetic press/release callbacks on two matrix positions (CW + CCW) so
+      that encoder rotation can be remapped through the standard keymap layer
+      and through ZMK Studio's per-position remapping RPC.
+
+if ZMK_KSCAN_ENCODER
+
+config ZMK_KSCAN_ENCODER_INIT_PRIORITY
+    int "Init priority for the kscan-encoder driver"
+    default 91
+
+endif # ZMK_KSCAN_ENCODER
+
+endif # KSCAN

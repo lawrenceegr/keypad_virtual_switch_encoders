@@ -1,0 +1,3 @@
+zephyr_library_named(zmk_config_keypad_kscan)
+zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
+zephyr_library_sources_ifdef(CONFIG_ZMK_KSCAN_ENCODER kscan_encoder.c)

@@ -1,0 +1,32 @@
+description: |
+  Virtual kscan that converts ZMK sensor (encoder) rotation events into matrix
+  press/release events. Each instance owns one sensor and exposes two matrix
+  positions on row 0: column 0 (CW) and column 1 (CCW). Compose with other
+  kscans via zmk,kscan-composite and place into the matrix-transform like any
+  other key position so ZMK Studio can remap them at runtime.
+
+compatible: "zmk,kscan-encoder"
+
+include: kscan.yaml
+
+properties:
+  sensor-index:
+    type: int
+    required: true
+    description: |
+      Zero-based index into the zmk,keymap-sensors `sensors = <...>` property.
+      Identifies which sensor this virtual kscan listens to.
+  triggers-per-rotation:
+    type: int
+    default: 20
+    description: |
+      Detents per full rotation. Should match the triggers-per-rotation of the
+      keymap-sensors node (or its per-child override). Used to decode the
+      rotational-degree delta carried in sensor_value.val1.
+  event-len-ms:
+    type: int
+    default: 10
+    description: |
+      Duration in milliseconds that the synthetic key is held pressed for each
+      detent. Also acts as the minimum gap between queued taps when rotation
+      arrives faster than the press/release cycle.
